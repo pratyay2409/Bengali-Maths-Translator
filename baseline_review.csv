@@ -1,0 +1,13 @@
+﻿id,english,draft_reference,prediction,seconds,corrected_reference,review_notes
+demo-01,Identify the coefficient of $x$ in $7x + 3$.,$7x + 3$ রাশিতে $x$-এর সহগ নির্ণয় করো।,$7x + 3 $-এ $x $-এর সহগ চিহ্নিত করুন।,11.333,,
+demo-02,Simplify $3a + 2a - 4$.,$3a + 2a - 4$ রাশিটি সরল করো।,$3a + 2a-4 $সরলীকরণ করুন।,4.535,,
+demo-03,Find the value of $2x + 5$ when $x = 4$.,$x = 4$ হলে $2x + 5$-এর মান নির্ণয় করো।,$2x + 5 $এর মান খুঁজে বের করুন যখন $x = 4 $।,9.801,,
+demo-04,Write an expression for twice a number increased by five.,কোনো সংখ্যার দ্বিগুণের সঙ্গে পাঁচ যোগ করলে যে রাশি পাওয়া যায় তা লেখো।,পাঁচ দ্বারা বর্ধিত একটি সংখ্যার দ্বিগুণ জন্য একটি অভিব্যক্তি লিখুন।,6.524,,
+demo-05,Solve $3x - 2 = 10$.,$3x - 2 = 10$ সমীকরণটি সমাধান করো।,$3x-2 = 10 $সমাধান করুন।,4.228,,
+demo-06,Subtract the same number from both sides of the equation.,সমীকরণের উভয় পক্ষ থেকে একই সংখ্যা বিয়োগ করো।,সমীকরণের উভয় দিক থেকে একই সংখ্যা বিয়োগ করুন।,3.809,,
+demo-07,The sum of a number and eight is twenty. Find the number.,একটি সংখ্যা ও আটের যোগফল বিশ। সংখ্যাটি নির্ণয় করো।,একটি সংখ্যা এবং আটটির যোগফল হল কুড়ি। সংখ্যাটি খুঁজে বের করুন।,5.557,,
+demo-08,Three identical notebooks cost 90 rupees. Find the price of one notebook.,তিনটি একই রকম খাতার মোট দাম ৯০ টাকা। একটি খাতার দাম নির্ণয় করো।,তিনটি অভিন্ন নোটবুকের দাম 90 টাকা। একটি নোটবুকের দাম খুঁজে বের করুন।,9.079,,
+demo-09,Check whether $x = 2$ satisfies $5x + 1 = 11$.,$x = 2$ মানটি $5x + 1 = 11$ সমীকরণটি সিদ্ধ করে কি না যাচাই করো।,$x = 2 $$5x + 1 = 11 $সন্তুষ্ট করে কিনা তা পরীক্ষা করুন।,10.101,,
+demo-10,Expand $4(y - 3)$.,$4(y - 3)$ রাশিটি বিস্তৃত করো।,$4 (y-3) $প্রসারিত করুন।,5.127,,
+demo-11,One side of a rectangle is 3 centimetres longer than the other. Write an expression for its perimeter.,একটি আয়তক্ষেত্রের একটি বাহু অন্যটির চেয়ে ৩ সেন্টিমিটার লম্বা। এর পরিসীমার জন্য একটি রাশি লেখো।,একটি আয়তক্ষেত্রের এক পাশ অন্যটির চেয়ে 3 সেন্টিমিটার লম্বা। এর পরিধির জন্য একটি অভিব্যক্তি লিখুন।,15.294,,
+demo-12,Separate the like terms in $4x + 2y - x + 3y$.,$4x + 2y - x + 3y$ রাশিটির সদৃশ পদগুলি আলাদা করো।,অনুরূপ পদগুলি $4x + 2y-x + 3y $-এ আলাদা করুন।,8.652,,
