@@ -13,7 +13,7 @@ Status: [x] completed; [ ] pending. Code prepared does not mean model behaviour 
 | --- | --- | --- | --- | --- |
 | M0: Project foundation | 2–3 | Workspace + Colab | Starter files, setup instructions, local checks; Colab environment verified | Complete on Colab CPU |
 | M1: Baseline | 3–5 | Colab | Successful model load; outputs, elapsed time, environment and checkpoint revision saved | Complete on Colab CPU |
-| M2: Dataset and glossary | 5–10 | Laptop + Colab | Reviewed pairs, sources/permissions, glossary; book-group train/dev/test split | 100 approved pairs and 17 approved glossary terms |
+| M2: Dataset and glossary | 5–10 | Laptop + Colab | Reviewed pairs, sources/permissions, glossary; book-group train/dev/test split | 100 approved pairs and 50 approved glossary terms |
 | M3: Fine-tuning | 10–14 | Colab GPU | Short LoRA smoke run, then controlled run; saved adapter/checkpoints and dev results | Pending |
 | M4: PDF and terminology pipeline | 14–18 | Laptop; inference may use Colab | Correct extraction on chosen samples; glossary strategy validated; protected spans preserved | Formula protection tested on demo text. PDF and terminology pipeline pending. |
 | M5: Evaluation | 19–21 | Colab + human review | Baseline vs fine-tuned vs final pipeline on the same held-out texts | Pending |
@@ -34,7 +34,7 @@ Status: [x] completed; [ ] pending. Code prepared does not mean model behaviour 
 ## M2: Data work
 
 The [reviewed data](README.md#reviewed-data) includes 100 approved original question pairs
-and 17 approved glossary terms. The question batches are provisionally labeled for
+and 50 approved glossary terms. The question batches are provisionally labeled for
 training. Identify independent sources for development and testing.
 
 - [ ] Inspect BPCC Bengali subset and its component-specific licences. It is general data, not a ready mathematics dataset.
@@ -44,7 +44,7 @@ training. Identify independent sources for development and testing.
 - [x] Reach the pilot target of 100 reviewed pairs.
 - [ ] Aim for a pilot of 100 reviewed pairs, then approximately 500–1,500 if feasible. These are planning targets,
   not a guarantee of sufficient data or improvement. Review 30–60 pairs per day and adjust scope if necessary.
-- [ ] Create 50–100 reviewed mathematical terms; retain familiar English equivalents where helpful.
+- [x] Reach the minimum target of 50 reviewed mathematical terms.
 - [ ] Keep at least three genuinely independent source groups. Reserve dev/test groups before training.
 - [ ] Draft/generated references remain `draft`; only human-checked rows become `approved`.
 - [ ] Keep separate source metadata: source ID, URL, permission basis, topic, reviewer and split.

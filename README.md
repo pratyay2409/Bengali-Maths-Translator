@@ -8,7 +8,7 @@ An M.Tech project by Pratyay Samanta on English-to-Bengali translation of Class 
 | --- | --- | --- |
 | M0 — Setup | Complete on Colab CPU | [Setup guide](Bengali_Maths_Setup.md) and [baseline notebook](01_baseline_colab.ipynb) |
 | M1 — Baseline | Complete on Colab CPU | [Baseline translations](baseline_review.csv) and [formula protection experiment](math_protected_review.csv) |
-| M2 — Dataset and glossary | 100 approved pairs and 17 approved terms | [Reviewed data](#reviewed-data). Independent development and test sets are pending. |
+| M2 — Dataset and glossary | 100 approved pairs and 50 approved terms | [Reviewed data](#reviewed-data). Independent development and test sets are pending. |
 | M3–M6 — Fine-tuning, PDF pipeline, evaluation, and offline app | Pending | [Project roadmap](Bengali_Maths_Project_Roadmap.md) |
 
 ## Baseline results
@@ -33,7 +33,7 @@ The 100 question pairs are original project exercises with AI-drafted Bengali tr
 | [Questions 26–50](bengali_math_translator/data/m2_reviewed_q26_50.csv) | 25 approved pairs |
 | [Questions 51–75](bengali_math_translator/data/m2_reviewed_q51_75.csv) | 25 approved pairs |
 | [Questions 76–100](bengali_math_translator/data/m2_reviewed_q76_100.csv) | 25 approved pairs |
-| [Glossary](bengali_math_translator/data/glossary_draft.csv) | 17 approved terms |
+| [Glossary](bengali_math_translator/data/glossary_draft.csv) | 50 approved terms |
 
 ## Run the baseline
 
