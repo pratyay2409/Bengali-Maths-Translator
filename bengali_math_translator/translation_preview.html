@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bengali Maths Translator | Translation preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #252724;
+      --muted: #545852;
+      --canvas: #f5f3ed;
+      --line: #d9d8cf;
+      --accent: #245644;
+      --accent-dark: #164134;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    .wrap {
+      width: min(70rem, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .brand {
+      border-bottom: 1px solid var(--line);
+      padding-block: 1.1rem;
+      font-weight: 650;
+    }
+
+    main { padding-block: clamp(2rem, 7vw, 5rem); }
+
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font: 700 clamp(2.25rem, 5vw, 3.7rem)/1.05 Georgia, serif;
+      letter-spacing: -.035em;
+      margin: 0;
+    }
+
+    .sample {
+      color: var(--muted);
+      margin: .7rem 0 0;
+    }
+
+    .download {
+      background: var(--accent);
+      color: white;
+      padding: .75rem 1.05rem;
+      border-radius: .45rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .download:hover { background: var(--accent-dark); }
+    a:focus-visible { outline: 3px solid #9b4f19; outline-offset: 4px; }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      overflow: hidden;
+      background: #fffefa;
+    }
+
+    .pane { padding: clamp(1rem, 4vw, 2.25rem); }
+
+    .translated {
+      background: #edf4ee;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 650;
+      margin: 0 0 1.3rem;
+    }
+
+    .passage {
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+
+    [lang="bn"] {
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
+    }
+
+    .math {
+      font-family: Consolas, "Liberation Mono", monospace;
+      font-size: .9em;
+      white-space: nowrap;
+      background: #e8ede7;
+      border-radius: .2em;
+      padding: .12em .2em;
+    }
+
+    .source {
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 40rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .comparison { grid-template-columns: 1fr; }
+      .translated {
+        border-inline-start: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand"><div class="wrap">Bengali Maths Translator</div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>Translation preview</h1>
+        <p class="sample">Class 8 algebra · Question 7(a)</p>
+      </div>
+      <a class="download" id="download" download="bengali-maths-7a.txt" hidden>Download Bengali text</a>
+    </div>
+
+    <div class="comparison">
+      <section class="pane" aria-labelledby="english-label">
+        <h2 id="english-label">English source</h2>
+        <p class="passage">Use <span class="math">x = 2</span> to find the value of <span class="math">(8x^2 + 2x + 4)/(2x)</span>.</p>
+      </section>
+      <section class="pane translated" aria-labelledby="bengali-label">
+        <h2 id="bengali-label">Bengali translation</h2>
+        <p class="passage" id="translation" lang="bn"><span class="math">(8x^2 + 2x + 4)/(2x)</span>-এর মান খুঁজে বের করতে <span class="math">x = 2</span> ব্যবহার করুন।</p>
+      </section>
+    </div>
+
+    <p class="source">Adapted from Siyavula Grade 8 Mathematics, Book A, p. 159.</p>
+  </main>
+  <script>
+    const downloadLink = document.getElementById("download");
+    const translation = document.getElementById("translation").textContent;
+    downloadLink.href = URL.createObjectURL(
+      new Blob([translation + "\n"], { type: "text/plain;charset=utf-8" })
+    );
+    downloadLink.hidden = false;
+  </script>
+</body>
+</html>
