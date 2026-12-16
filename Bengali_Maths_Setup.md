@@ -1,7 +1,7 @@
 # Setup and first run
 
-The workspace now contains the baseline notebook and its starter ZIP. Run section A first.
-Sections B and C describe later milestones. The training notebook and local app are pending.
+The workspace contains the baseline notebook, its starter ZIP, and the M3 LoRA trial notebook.
+Run section A for baseline inference and section B for the 10-step trial. The local app is pending.
 
 ## Where to work
 
@@ -41,15 +41,32 @@ and float32 for a conservative CPU/GPU starting point.
 
 ## B. Training session (after reviewed data exists)
 
-1. Fill `data/reviewed.csv` using `data/training_template.csv` as the schema.
-2. Required fields: `id,source_id,split,topic,english,bengali,review_status,permission_basis`.
-   Use `train`, `dev`, `test`; each source_id belongs to exactly one split. Source IDs must reflect actual
-   independent books/groups, not invented labels for adjacent passages.
-3. Put only human-reviewed rows in the approved dataset. Run the preparation script.
-4. Open notebook 02; mount the same Drive folder, install the same dependencies, authenticate.
-5. Run 10-step smoke training. Then choose the full step budget based on GPU memory, dev loss and time.
-6. Keep adapter checkpoints; merge/export the selected adapter only after training.
-7. Evaluate baseline and adapted model with `scripts/evaluate.py` on the same untouched test CSV.
+From the `bengali_math_translator` directory, validate the approved CSV batches and export the splits:
+
+```powershell
+$batches = @(Get-ChildItem -LiteralPath data -Filter 'm2*.csv' | Sort-Object Name | Select-Object -ExpandProperty FullName)
+python -B scripts/prepare_data.py --reviewed-overlaps data/overlap_review.csv --output-dir outputs/dataset @batches
+```
+
+This writes `train.csv`, `dev.csv`, and `test.csv` to a new output directory. Run without
+`--output-dir` to validate only. Use a fresh path for a new export. The validator stops
+the export if a screening candidate needs review. The recorded reviews apply to the exact prompts.
+
+Future batches use the columns in `data/training_template.csv`. Each source ID belongs to
+one split. Development and test groups come from independently authored sources.
+
+Open [notebook 02](02_lora_smoke_colab.ipynb) in Colab and select a GPU such as a T4.
+Run the numbered cells in order. Connect Google Drive in cell 3 and upload the exported
+`train.csv` and `dev.csv` together in cell 4. In cell 5, enter your Hugging Face read token
+in the hidden prompt. The model-loading cell prefers the revision recorded by notebook 01
+when its receipt is in the default Drive location.
+
+The trial saves adapter checkpoints at steps 5 and 10, training loss at each step,
+development loss before and after training, and three before-and-after development
+translations in `MyDrive/BengaliMaths/bengali_math_translator/outputs/lora_smoke`.
+Cell 10 downloads the run summary and sample translations. Keep the test split for the
+later evaluation. The trial has to run successfully on a GPU before choosing the full
+training step budget.
 
 ## C. Windows local app (later milestone)
 
