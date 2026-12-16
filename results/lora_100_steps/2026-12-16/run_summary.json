@@ -1,0 +1,73 @@
+{
+  "status": "completed",
+  "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+  "revision": "2cfd0a20057756d756bf3e53528f492afc52f91a",
+  "revision_source": "completed 10-step trial receipt",
+  "started_utc": "2026-12-16T17:46:02.582537+00:00",
+  "seed": 42,
+  "optimizer": "AdamW",
+  "optimizer_steps": 100,
+  "learning_rate": 0.0002,
+  "batch_size": 1,
+  "max_input_and_target_tokens": 256,
+  "dtype": "float32",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj"
+  ],
+  "trainable_parameters": 884736,
+  "train_rows": 100,
+  "dev_rows": 15,
+  "dataset_sha256": {
+    "train.csv": "7f34cb94625371932057cbf482237e922790c34111dd770df526b308817d2703",
+    "dev.csv": "4e7f57c9d0923ffa5f51769a83919700d3ba7f3d232e4498ccd8bb07ec64dee6"
+  },
+  "dev_loss_before": 1.5898046022692707,
+  "checkpoints": [
+    {
+      "step": 25,
+      "dev_loss": 1.4638688986880513,
+      "directory": "adapter_step_025"
+    },
+    {
+      "step": 50,
+      "dev_loss": 1.38995610806822,
+      "directory": "adapter_step_050"
+    },
+    {
+      "step": 100,
+      "dev_loss": 1.2428064766937064,
+      "directory": "adapter_step_100"
+    }
+  ],
+  "selection_rule": "lowest development loss among saved adapters, then earliest step",
+  "selected_checkpoint": {
+    "step": 100,
+    "dev_loss": 1.2428064766937064,
+    "directory": "adapter_step_100"
+  },
+  "gpu": "Tesla T4",
+  "peak_cuda_allocated_bytes": 1009150464,
+  "training_seconds_including_dev_loss": 24.667,
+  "python": "3.13.18",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.18.1",
+    "indictranstoolkit": "1.1.1"
+  },
+  "selected_checkpoint_reloaded_dev_loss": 1.2428064766937064,
+  "dev_sample_ids": [
+    "D01",
+    "D07",
+    "D13"
+  ],
+  "generation": {
+    "num_beams": 5,
+    "max_new_tokens": 256,
+    "use_cache": false
+  }
+}

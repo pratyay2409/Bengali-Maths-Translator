@@ -14,7 +14,7 @@ Status: [x] completed; [ ] pending. Code prepared does not mean model behaviour 
 | M0: Project foundation | 2–3 | Workspace + Colab | Starter files, setup instructions, local checks; Colab environment verified | Complete on Colab CPU |
 | M1: Baseline | 3–5 | Colab | Successful model load; outputs, elapsed time, environment and checkpoint revision saved | Complete on Colab CPU |
 | M2: Dataset and glossary | 5–10 | Laptop + Colab | Reviewed pairs, sources/permissions, glossary; book-group train/dev/test split | 100 training, 15 development, and 15 test pairs validated. 50 approved glossary terms. |
-| M3: Fine-tuning | 10–14 | Colab GPU | Short LoRA smoke run, then controlled run; saved adapter/checkpoints and dev results | 10-step LoRA trial passed on a Tesla T4. Controlled run pending. [Run summary](results/lora_smoke/2026-12-16/run_summary.json) and [translation samples](results/lora_smoke/2026-12-16/dev_translation_samples.csv). |
+| M3: Fine-tuning | 10–14 | Colab GPU + laptop | Short LoRA smoke run, controlled run, verified inference export, and laptop benchmark | 10-step trial and 100-step run completed. Step 100 selected at development loss 1.2428. Export verified on Colab, and laptop CPU inference reproduced 3/3 Colab outputs. [Training results](README.md#100-step-lora-run) and [export results](README.md#inference-export). |
 | M4: PDF and terminology pipeline | 14–18 | Laptop; inference may use Colab | Correct extraction on chosen samples; glossary strategy validated; protected spans preserved | Formula protection tested on demo text. PDF and terminology pipeline pending. |
 | M5: Evaluation | 19–21 | Colab + human review | Baseline vs fine-tuned vs final pipeline on the same held-out texts | Pending |
 | M6: Offline app and finish | 22–24 | Laptop | Offline restart/translation, demonstration samples, limitations and reproducible commands | Pending |
@@ -55,11 +55,13 @@ development pairs, 15 Illustrative Mathematics test pairs, and 50 approved gloss
 - [ ] Understand tokenisation, encoder/decoder translation and LoRA trainable parameters.
 - [ ] Run notebook 02 only after real reviewed splits exist (demo rows are not a training dataset).
 - [x] Complete the [10-step Colab trial](02_lora_smoke_colab.ipynb) and review three before-and-after translations. Development loss went from 1.5898 to 1.5384 across 15 pairs.
+- [x] Run [notebook 03](03_lora_100_steps_colab.ipynb) for one pass through the 100 training pairs. Checkpoints at steps 25, 50, and 100 reached development losses of 1.4639, 1.3900, and 1.2428. Reloading the selected step-100 adapter reproduced its score.
 - [ ] Choose a modest step budget based on validation; initial defaults are experimental.
 - [ ] Keep seed 42 and compare on the same examples. Save checkpoint revision, data hashes and settings.
 - [ ] Save periodically to Drive. Resume only with the same data and configuration.
 - [ ] Select using dev results; do not tune on the held-out test set.
-- [ ] Export merged weights for inference; benchmark on the laptop before promising speed.
+- [x] Merge the selected step-100 adapter with [notebook 04](04_export_inference_colab.ipynb). The local-files reload on a Colab Tesla T4 matched the adapter on all three development examples. [Verification report](results/lora_inference_exports/2026-12-17/export_verification.json) and [translation comparison](results/lora_inference_exports/2026-12-17/export_translation_comparison.csv).
+- [x] Benchmark inference on the laptop CPU under WSL 2. Model and tokenizer loaded in 8.37 seconds, and all three development outputs matched Colab. [Laptop benchmark](results/lora_inference_exports/2026-12-17/laptop_cpu_benchmark.md).
 
 ## M4: Pipeline and application
 

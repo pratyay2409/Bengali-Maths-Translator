@@ -1,0 +1,33 @@
+{
+  "status": "verified",
+  "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+  "revision": "2cfd0a20057756d756bf3e53528f492afc52f91a",
+  "source_training_run": "20261216T174602582537Z",
+  "adapter_step": 100,
+  "adapter_sha256": "1e8db0b8c6d977cf53886e8df9d520bc0bbbdc22c33e09ebb065a514b9c092f2",
+  "selected_dev_loss": 1.2428064766937064,
+  "merged_weights_sha256": "5411c6e62ed1dfdd9f511296e0f41e3a05b0293fb2153cbf6187ec8626a4bc50",
+  "merged_weights_bytes": 847194992,
+  "generation": {
+    "num_beams": 5,
+    "max_new_tokens": 256,
+    "use_cache": false
+  },
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.18.1",
+    "indictranstoolkit": "1.1.1"
+  },
+  "verification": "local-only GPU reload in a fresh process with an empty model cache",
+  "development_sample_ids": [
+    "D01",
+    "D07",
+    "D13"
+  ],
+  "sample_count": 3,
+  "exact_matches": 3,
+  "adapter_matches_notebook_03": 3
+}

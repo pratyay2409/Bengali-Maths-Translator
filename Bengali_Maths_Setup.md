@@ -1,7 +1,7 @@
 # Setup and first run
 
-The workspace contains the baseline notebook, its starter ZIP, and the M3 LoRA trial notebook.
-Run section A for baseline inference and section B for the 10-step trial. The local app is pending.
+The workspace contains the baseline notebook, its starter ZIP, and both M3 LoRA notebooks.
+Run section A for baseline inference and section B for fine-tuning. The local app is pending.
 
 ## Where to work
 
@@ -64,9 +64,31 @@ when its receipt is in the default Drive location.
 The trial saves adapter checkpoints at steps 5 and 10, training loss at each step,
 development loss before and after training, and three before-and-after development
 translations in `MyDrive/BengaliMaths/bengali_math_translator/outputs/lora_smoke`.
-Cell 10 downloads the run summary and sample translations. Keep the test split for the
-later evaluation. The trial has to run successfully on a GPU before choosing the full
-training step budget.
+Cell 10 downloads the run summary and sample translations.
+
+### Controlled 100-step run
+
+After the smoke trial succeeds, open [notebook 03](03_lora_100_steps_colab.ipynb) in Colab.
+Use a GPU, the same `train.csv` and `dev.csv` exports, and the same Hugging Face access.
+Run cells 1–10 in order. Cell 8 saves adapter checkpoints at steps 25, 50, and 100
+under `MyDrive/BengaliMaths/bengali_math_translator/outputs/lora_100_steps`. Cell 9 reloads
+the checkpoint with the lowest development loss and checks its score before generating
+three comparison samples. Cell 10 downloads `run_summary.json`,
+`checkpoint_dev_loss.csv`, and `dev_translation_samples.csv`. Keep the test split for
+final evaluation.
+
+### Export the selected adapter for inference
+
+Open [notebook 04](04_export_inference_colab.ipynb) in Colab and select a GPU. Run the
+numbered cells in order. The notebook reads the verified step-100 adapter and three development
+examples directly from the completed Notebook 03 run in your Google Drive. Enter your Hugging Face
+read token in the hidden prompt for the initial base-model download.
+
+The merged model is saved under
+`MyDrive/BengaliMaths/bengali_math_translator/outputs/lora_inference_exports`.
+Cell 8 reloads the saved model from local files in a fresh process and compares its Bengali
+translations with the unmerged adapter. Cell 9 downloads the JSON verification report and CSV
+comparison. The laptop benchmark is a separate step.
 
 ## C. Windows local app (later milestone)
 
