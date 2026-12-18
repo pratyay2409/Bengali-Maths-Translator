@@ -1,0 +1,1 @@
+If $p = -3$, find the value of $2p^2 - 5p + 1$.

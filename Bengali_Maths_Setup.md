@@ -90,34 +90,19 @@ Cell 8 reloads the saved model from local files in a fresh process and compares 
 translations with the unmerged adapter. Cell 9 downloads the JSON verification report and CSV
 comparison. The laptop benchmark is a separate step.
 
-## C. Windows local app (later milestone)
+## C. Offline app and faculty demo
 
-The upstream IndicTransToolkit currently documents Linux and macOS support.
-The native Windows commands below are provisional. Evaluate WSL for the laptop deployment.
+The Streamlit app was verified on the laptop CPU with Ubuntu WSL 2 and
+Python 3.12. Use the [demo bundle](output/bengali-maths-m6-demo.zip) and
+[handoff guide](output/m6-demo/HANDOFF.md), which give the exact setup
+commands, sample inputs, and expected downloads. The app requires the
+entire local step-100 export produced by Notebook 04, including the
+weights, tokenizer, and inference helper.
 
-Use **Python 3.11**, not the authoring workspace's Python 3.14. Install Python 3.11 from python.org if needed.
-Extract the project ZIP into a folder such as `Documents\BengaliMaths`, open PowerShell there and enter:
-
-```powershell
-cd .\bengali_math_translator
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install "git+https://github.com/VarunGumma/IndicTransToolkit.git"
-.\.venv\Scripts\python.exe -c "from huggingface_hub import login; login()"
-.\.venv\Scripts\python.exe scripts\download_model.py
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-Git is needed for the toolkit install. This initial setup uses the internet. For GPU inference later,
-use a separate environment and the appropriate command from https://pytorch.org/get-started/locally/ .
-We must benchmark GPU compatibility/performance before changing the CPU baseline environment.
-
-In the app select **Offline mode**, leave model folder as `models/base`, disconnect the internet and
-translate a fresh sentence. This is the actual offline acceptance test. Offline mode requires the
-downloaded weights, tokenizer, custom Python code and all installed processor dependencies. A LoRA
-adapter alone is insufficient: keep the base model or use the merged export from notebook 02.
+Install the dependencies during setup. Once the model and dependencies
+are local, the app can start and translate offline. A fresh extraction
+of the ZIP passed the [offline demo rehearsal](results/m6_offline_acceptance/demo_rehearsal.md)
+in the prepared WSL environment.
 
 ## Troubleshooting
 

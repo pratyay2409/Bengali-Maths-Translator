@@ -1,0 +1,2 @@
+output/m6-demo/examples/*.pdf binary
+output/m6-demo/examples/*.txt text eol=lf

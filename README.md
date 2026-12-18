@@ -2,6 +2,12 @@
 
 An M.Tech project by Pratyay Samanta on English-to-Bengali translation of Class 8 algebraic expressions, linear equations, and word problems. The project tests whether a maths-specific adaptation of IndicTrans2 can improve Bengali wording while preserving equations and mathematical meaning.
 
+The offline laptop demo is ready. Start with the [handoff guide](output/m6-demo/HANDOFF.md)
+or download the [demo ZIP](output/bengali-maths-m6-demo.zip), which contains
+the Streamlit app, a typed example, a one-page PDF, and their verified
+Bengali outputs. Running the app requires an authorized local copy of the
+step-100 model export.
+
 ## Project progress
 
 | Milestone | Status | Evidence |
@@ -10,7 +16,9 @@ An M.Tech project by Pratyay Samanta on English-to-Bengali translation of Class 
 | M1 — Baseline | Complete on Colab CPU | [Baseline translations](baseline_review.csv) and [formula protection experiment](math_protected_review.csv) |
 | M2 — Dataset and glossary | 100 training, 15 development, and 15 test pairs. 50 approved glossary terms. | [Reviewed data](#reviewed-data) |
 | M3 — Fine-tuning | 10-step trial and 100-step run completed. Step-100 inference export verified on a Tesla T4 and benchmarked on the laptop CPU. | [Colab trial](02_lora_smoke_colab.ipynb), [100-step notebook](03_lora_100_steps_colab.ipynb), [100-step results](#100-step-lora-run), [export verification and benchmark](#inference-export) |
-| M4–M6 — PDF pipeline, evaluation, and offline app | Pending | [Project roadmap](Bengali_Maths_Project_Roadmap.md) |
+| M4 — PDF and terminology pilot | One-page PDF preview and correction, protected formulas, and UTF-8 download verified on the laptop CPU. | [App setup](bengali_math_translator/README.md#run-the-local-app), [PDF upload test](results/m4_pdf_extraction/pdf_upload_test.md), [glossary comparison](results/m4_pdf_extraction/development_glossary_comparison.md) |
+| M5 — Evaluation | Three systems evaluated on 15 private questions. The full pipeline led the automatic and AI-assisted blind reviews and preserved 29/29 marked math spans. | [Automatic results](results/m5_evaluation/automatic_results.md) and [blind review](results/m5_evaluation/blind_review_results.md) |
+| M6 — Offline app and demo | Both examples passed the offline restart test and the rehearsal from a fresh extraction of the demo ZIP. | [Offline restart test](results/m6_offline_acceptance/offline_restart_test.md) and [demo rehearsal](results/m6_offline_acceptance/demo_rehearsal.md) |
 
 ## Baseline results
 
@@ -21,13 +29,13 @@ Both runs used the same 12 demo questions and the pretrained IndicTrans2 English
 | [Baseline](baseline_review.csv) | 12 | 0 of 10 | 94.0 s |
 | [Formula protection](math_protected_review.csv) | 12 | 10 of 10 | 66.9 s |
 
-Formula protection copies marked math spans intact and translates the surrounding fragments separately. It preserved all 10 spans in this pilot. Some translated sentences became harder to follow, particularly the question that asks whether a value satisfies an equation. The demo references are draft translations. The next evaluation will measure Bengali wording and mathematical meaning alongside exact formula preservation on held-out questions.
+The baseline protection pilot translated the fragments around marked math spans and preserved all 10 spans. Some instructions became harder to follow. The final app translates full sentences with temporary formula markers, as tested in the [M4 comparison](results/m4_pdf_extraction/page_159_translation_comparison.md).
 
 ## LoRA smoke trial
 
 The adapter completed 10 optimizer updates. Development loss on 15 pairs went from
 **1.5898 to 1.5384**. In the three inspected translations, LoRA preserved the variable
-`k` in D07. D01 and D13 were unchanged. The test set is reserved for the final comparison.
+`k` in D07. D01 and D13 were unchanged. This trial used the development split.
 
 ## 100-step LoRA run
 
@@ -46,7 +54,7 @@ from the base model on this set. In the three inspected translations, D07 kept t
 `k` and clarified the reference to sweets. D13 kept the equation's numbers and operators
 with spacing changes. D01 still lost its superscripts and mistranslated *like terms*.
 Both systems preserved **0 of 6** marked math spans character for character in these samples.
-The 15 test pairs are reserved for final evaluation.
+The [held-out evaluation](results/m5_evaluation/automatic_results.md) compares this checkpoint with the original model and the full pipeline.
 
 [Run summary](results/lora_100_steps/2026-12-16/run_summary.json),
 [checkpoint losses](results/lora_100_steps/2026-12-16/checkpoint_dev_loss.csv),
@@ -78,7 +86,7 @@ The 100 training pairs are original project exercises with AI-drafted Bengali tr
 | [Questions 51–75](bengali_math_translator/data/m2_reviewed_q51_75.csv) | 25 approved pairs |
 | [Questions 76–100](bengali_math_translator/data/m2_reviewed_q76_100.csv) | 25 approved pairs |
 | [Development set](bengali_math_translator/data/m2_development_reviewed.csv) | 15 approved Siyavula pairs |
-| Test set | 15 approved Illustrative Mathematics pairs kept private until final evaluation |
+| Test set | 15 approved Illustrative Mathematics pairs used for M5 and kept private |
 | [Glossary](bengali_math_translator/data/glossary_draft.csv) | 50 approved terms |
 
 The [dataset validator](bengali_math_translator/scripts/prepare_data.py) screens the splits for shared source IDs, duplicate prompts, and similar wording or formula patterns. The [review decisions](bengali_math_translator/data/overlap_review.csv) explain why two similarly worded development and training pairs are distinct.
